@@ -109,6 +109,18 @@ python -m unittest discover -s tests -v           # 回帰テスト
 
 `tests/` が見ているのは、イベント関連スクリプトの挙動（`test_event_tools.py`）、ふせんネコの造形と生成物のずれ（`test_fuseneko.py`）、そして UI シェルのソースそのもの（`test_shell_source.py`）です。最後のひとつは `index.html` に NUL バイトが混ざっていないことを確かめます——HTML パーサーは NUL を U+FFFD へ黙って置き換えてしまい、`grep` や `diff` もこのファイルを「バイナリ」として扱うようになるためです。
 
+### ボトムナビのブラウザ検証
+
+Playwright で `dev/nav-glass.html` を開き、320px・390px幅と明暗2色の組み合わせで、タップ・キーボード操作、選択ピルの位置、ラベルの収まりを確認します。PowerShell でリポジトリ直下から実行します。
+
+~~~powershell
+python -m pip install playwright==1.66.0
+python -m playwright install chromium
+python tests/browser/test_nav_glass.py --screenshots outputs/nav-glass
+~~~
+
+インストール済みの Chrome / Edge を使う場合は Chromium の取得を省き、実行時に `--channel chrome` / `--channel msedge` を指定できます。スクリーンショットが不要な場合は `--screenshots` を省略してください。
+
 ### マスコット「ふせんネコ」
 
 造形の定義は `assets/fuseneko/fuseneko-grid.js` の 1 箇所だけです。配布用の SVG
