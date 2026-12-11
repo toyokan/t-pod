@@ -575,6 +575,15 @@
        そのぶん明度を上げられて sRGB に収まる彩度も大きくなる。 */
     .navbtn[aria-current] .navpill svg { color: var(--nav-ink-icon, color-mix(in srgb, var(--brand) 62%, black)); }
     .navpill svg { transition: color .2s ease; }
+    @media (prefers-reduced-motion: no-preference) {
+      .navbtn[aria-current="page"] .navpill svg {
+        animation: nav-icon-settle .24s cubic-bezier(.22,1,.36,1);
+      }
+      @keyframes nav-icon-settle {
+        from { transform: translateY(1px) scale(.9); }
+        to { transform: none; }
+      }
+    }
     /* 非選択はグレーのトラック上。slate-400 は 2.5:1 で読めないため slate-600（約 6.9:1）にする */
     .datebtn[aria-pressed="false"],
     .navbtn:not([aria-current]) .navpill { color: rgb(71 85 105); }
@@ -775,7 +784,7 @@
       #resourceLinks a:active, #formLinks a:active, #bookList a:active { transform: none; }
       .img-fade, .now-fill { transition: none; }
       .tab-indicator, .navpill, .view.is-drag-settling, #modalBackdrop, #linePopupBackdrop { transition: none !important; }
-      .nav-brand-card { transition: none !important; transform: none !important; }
+      .nav-brand-card, .navbtn:active .navpill { transition: none !important; transform: none !important; }
       html { scroll-behavior: auto; }
       #appHeader .hd { animation: none; }
       #compactBar, #appHeader .hd-row { transition: none; }

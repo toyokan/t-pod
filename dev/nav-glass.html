@@ -18,6 +18,18 @@ h2{margin:.2em 0;font-size:15px}
 .navbtn[aria-current] .navpill svg{filter:drop-shadow(-.8px 0 rgba(0,150,255,.70)) drop-shadow(.8px 0 rgba(255,40,170,.65))}
 .navbtn:not([aria-current]) .navpill{color:rgb(71 85 105)}
 .navpill,.navpill svg{transition:color .2s ease}
+@media (prefers-reduced-motion: no-preference) {
+  .navbtn[aria-current="page"] .navpill svg {
+    animation: nav-icon-settle .24s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes nav-icon-settle {
+    from { transform: translateY(1px) scale(.9); }
+    to { transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-indicator, .navpill, .navpill svg { transition: none; }
+}
 #bottomNav{padding-bottom:var(--nav-bottom)}
 body.is-scrolled .nav-glass{background-color:color-mix(in srgb, var(--brand) 6%, rgba(226,232,240,.82))}
 .nav-glass{position:relative;background:linear-gradient(180deg,color-mix(in srgb, var(--brand) 8%, rgba(255,255,255,.62)) 0%,color-mix(in srgb, var(--brand) 5%, rgba(255,255,255,.28)) 44%,color-mix(in srgb, var(--brand) 7%, rgba(255,255,255,.46)) 100%),rgba(226,232,240,.76);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 10px 28px -10px rgba(15,23,42,.30),0 2px 8px -4px rgba(15,23,42,.16),inset 0 1px rgba(255,255,255,.75),inset 0 -1px rgba(255,255,255,.30)}
