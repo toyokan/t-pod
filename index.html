@@ -253,7 +253,9 @@
     #appHeader.is-scrolling .deco-right-lg,
     #appHeader.is-scrolling .deco-right-sm { will-change: transform; }
     #appHeader #eventTitle { font-size: 1.7rem; letter-spacing: -.005em; text-shadow: 0 1px 4px color-mix(in srgb, var(--brand) 45%, transparent); }
-    #themeBanner { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.2); box-shadow: inset 0 1px rgba(255,255,255,.12); }
+    /* 補助文字の背景は不透明にして、ヘッダーのグラデーションに読みやすさが左右されないようにする。 */
+    .header-support { background: color-mix(in srgb, var(--brand) 8%, white); color: #1e293b; }
+    #eventSubtitle:empty { display: none; }
     .brand-bg { background: var(--brand); color: var(--brand-fg); }
     .brand-card { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: var(--brand-fg); }
     .grad-pill { background-image: linear-gradient(135deg, var(--brand), var(--brand-2)); color: var(--brand-fg); }
@@ -842,7 +844,7 @@
       <div class="flex items-center justify-between gap-3">
         <div class="min-w-0">
           <h1 id="eventTitle" class="text-2xl font-black leading-tight tracking-tight">読み込み中…</h1>
-          <p id="eventSubtitle" class="text-[11px] font-bold mt-0.5"></p>
+          <p id="eventSubtitle" class="header-support w-fit max-w-full break-words rounded-md px-2 py-0.5 text-[11px] font-bold mt-1"></p>
         </div>
         <!-- お知らせ（旧FABをヘッダーへ移設） -->
         <button id="noticeBtn" aria-label="お知らせを見る"
@@ -851,8 +853,8 @@
           <span id="noticeBadge" class="hidden absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[10px] min-w-[18px] h-[18px] px-1 rounded-full items-center justify-center font-black ring-2 ring-white"></span>
         </button>
       </div>
-      <div id="themeBanner" class="hidden mt-3 bg-white/20 rounded-2xl px-4 py-2 text-xs font-bold leading-relaxed">
-        <span class="inline-block align-middle text-[10px] font-black tracking-widest mr-2 bg-white rounded-full px-2 py-0.5" style="color:color-mix(in srgb, var(--brand) 48%, black)">テーマ</span><span id="themeText" class="inline-block align-middle"></span>
+      <div id="themeBanner" class="header-support hidden mt-3 rounded-2xl px-4 py-2 text-xs font-bold leading-relaxed">
+        <span class="inline-block align-middle text-[10px] font-black tracking-widest mr-2 bg-white rounded-full px-2 py-0.5">テーマ</span><span id="themeText" class="inline-block max-w-full break-words align-middle"></span>
       </div>
     </div>
   </header>
@@ -2065,11 +2067,11 @@
         // 受付・閉会など運営系（admin）のコンパクト行にも同じ links を出せるよう、カード種別に関わらず先に組む。
         const sessionLinks = (s.links || []).filter((l) => l && l.url);
         const linkHtml = (l) =>
-          `<a href="${escapeHtml(safeUrl(l.url))}" target="_blank" rel="noopener" class="flex items-center gap-2.5 bg-brand-50 border border-brand-200 rounded-xl px-3 py-2.5 hover:border-brand-300 transition">` +
+          `<a href="${escapeHtml(safeUrl(l.url))}" target="_blank" rel="noopener" class="flex min-h-[44px] items-center gap-2.5 bg-brand-50 border border-brand-200 rounded-xl px-3 py-2.5 hover:border-brand-300 transition">` +
           `<span class="flex-shrink-0 text-brand-700">${icon("file", "w-4 h-4")}</span>` +
           `<span class="min-w-0 flex-1">` +
           `<span class="block text-[12.5px] font-bold text-brand-800">${escapeHtml(l.label || "")}</span>` +
-          (l.description ? `<span class="block text-[10.5px] text-brand-800 mt-0.5 leading-relaxed">${escapeHtml(l.description)}</span>` : "") +
+          (l.description ? `<span class="block text-[11px] text-brand-800 mt-0.5 leading-relaxed">${escapeHtml(l.description)}</span>` : "") +
           `</span>` +
           `</a>`;
         const alwaysLinks = sessionLinks.filter((l) => l.always === true);
